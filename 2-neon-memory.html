@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title></title><script>var L=localStorage.getItem('lang')||((navigator.language||'').slice(0,2)=='ar'?'ar':'en');function T(a,e){return L=='ar'?a:e}
+document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
+function tg(){localStorage.setItem('lang',L=='ar'?'en':'ar');location.reload()}
+addEventListener('DOMContentLoaded',function(){var b=document.createElement('button');b.id='lg';b.textContent=L=='ar'?'EN':'عربي';b.onclick=tg;b.style.cssText='position:fixed;top:8px;left:8px;z-index:99;background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:6px 12px;font-size:14px;touch-action:auto';document.body.appendChild(b)});
+document.title=T('نيون ميموري | تحدي الذاكرة','Neon Memory | Memory Challenge')</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;min-height:100vh;background:#0b1020;color:#eaf2ff;font-family:system-ui,Tahoma,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+h1{margin:0 0 4px;font-size:26px;letter-spacing:1px}
+.bar{display:flex;gap:18px;margin:6px 0 14px;font-size:18px}
+.bar b{color:#ffd54a}
+#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:min(86vw,340px)}
+.pad{aspect-ratio:1;border-radius:22px;border:0;opacity:.45;transition:opacity .12s,transform .12s,box-shadow .12s}
+.pad.on{opacity:1;transform:scale(1.06);box-shadow:0 0 34px currentColor}
+#p0{background:#ff3b6b;color:#ff3b6b}#p1{background:#2ee6a6;color:#2ee6a6}
+#p2{background:#3b8cff;color:#3b8cff}#p3{background:#ffc83b;color:#ffc83b}
+#msg{height:30px;margin:14px 0 6px;font-size:19px;text-align:center}
+button.main{background:#7c5cff;color:#fff;border:0;border-radius:14px;padding:12px 28px;font-size:18px}
+small{opacity:.6;margin-top:10px}
+</style><script>addEventListener('DOMContentLoaded',function(){var m={"h": ["نيون ميموري", "Neon Memory"], "l1": ["الجولة", "Round"], "l2": ["أفضل نتيجة", "Best"], "msg": ["اضغط ابدأ", "Press Start"], "go": ["ابدأ", "Start"], "sm": ["شوف الترتيب وكرره. كل جولة بتزود خطوة.", "Watch the pattern and repeat it. Each round adds one step."]};for(var k in m){var e=document.getElementById(k);if(e)e.textContent=T(m[k][0],m[k][1])}});</script></head><body>
+<h1 id="h">x</h1>
+<div class="bar"><span><i id="l1"></i>: <b id="lvl">0</b></span><span><i id="l2"></i>: <b id="best">0</b></span></div>
+<div id="grid"><button class="pad" id="p0"></button><button class="pad" id="p1"></button><button class="pad" id="p2"></button><button class="pad" id="p3"></button></div>
+<div id="msg"></div>
+<button class="main" id="go"></button>
+<small id="sm"></small>
+<script>
+var seq=[],pos=0,busy=true,pads=[0,1,2,3].map(function(i){return document.getElementById('p'+i)});
+var best=+(localStorage.getItem('nm_best')||0);document.getElementById('best').textContent=best;
+var ac;function tone(i,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=[262,330,392,523][i];o.type='sine';g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d/1000)}catch(e){}}
+function flash(i,d){pads[i].classList.add('on');tone(i,d);setTimeout(function(){pads[i].classList.remove('on')},d)}
+function say(t){document.getElementById('msg').textContent=t}
+function play(){busy=true;say(T('ركز...','Watch...'));var k=0;var t=setInterval(function(){flash(seq[k],Math.max(220,420-seq.length*12));k++;if(k>=seq.length){clearInterval(t);setTimeout(function(){busy=false;pos=0;say(T('دورك','Your turn'))},450)}},Math.max(380,640-seq.length*18))}
+function next(){seq.push(Math.floor(Math.random()*4));document.getElementById('lvl').textContent=seq.length;setTimeout(play,600)}
+pads.forEach(function(p,i){p.addEventListener('pointerdown',function(e){e.preventDefault();if(busy)return;flash(i,180);
+ if(seq[pos]!==i){busy=true;var sc=seq.length-1;if(sc>best){best=sc;localStorage.setItem('nm_best',best);document.getElementById('best').textContent=best}say(T('غلط! نتيجتك ','Wrong! Your score: ')+sc);document.getElementById('go').style.display='';document.getElementById('go').textContent=T('العب تاني','Play again');return}
+ pos++;if(pos===seq.length){busy=true;say(T('تمام!','Nice!'));next()}})});
+document.getElementById('go').onclick=function(){this.style.display='none';seq=[];document.getElementById('lvl').textContent=0;next()};
+</script></body></html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title></title><script>var L=localStorage.getItem('lang')||((navigator.language||'').slice(0,2)=='ar'?'ar':'en');function T(a,e){return L=='ar'?a:e}
+document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
+function tg(){localStorage.setItem('lang',L=='ar'?'en':'ar');location.reload()}
+addEventListener('DOMContentLoaded',function(){var b=document.createElement('button');b.id='lg';b.textContent=L=='ar'?'EN':'عربي';b.onclick=tg;b.style.cssText='position:fixed;top:8px;left:8px;z-index:99;background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:6px 12px;font-size:14px;touch-action:auto';document.body.appendChild(b)});
+document.title=T('تحدي IT: 10 أسئلة','IT Challenge: 10 Questions')</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:#0f172a;color:#f1f5f9;font-family:system-ui,Tahoma,Arial,sans-serif;display:flex;justify-content:center}
+#app{width:min(94vw,460px);padding:18px 0}
+h1{font-size:24px;margin:0 0 6px;text-align:center}
+.top{display:flex;justify-content:space-between;opacity:.85;margin-bottom:10px}
+.bar{height:8px;background:#1e293b;border-radius:6px;overflow:hidden;margin-bottom:16px}.bar i{display:block;height:100%;background:#22d3ee;width:0;transition:width .3s}
+#q{font-size:21px;line-height:1.6;margin:10px 0 16px;min-height:70px}
+.opt{display:block;width:100%;text-align:start;background:#1e293b;color:#f1f5f9;border:2px solid #334155;border-radius:14px;padding:14px;font-size:18px;margin:9px 0}
+.opt.ok{background:#14532d;border-color:#22c55e}.opt.no{background:#7f1d1d;border-color:#ef4444}
+#why{min-height:44px;font-size:16px;opacity:.9;margin-top:8px}
+.main{background:#22d3ee;color:#04202a;border:0;border-radius:14px;padding:12px 26px;font-size:18px;font-weight:700;margin-top:10px}
+.c{text-align:center}
+</style></head><body><div id="app"></div>
+<script>
+var Q=[
+["إيه أقوى نوع باسورد؟",["اسمك + سنة ميلادك","جملة طويلة عشوائية","123456","اسم أمك"],1,"الطول أهم من التعقيد. جملة طويلة صعب تتخمن."],
+["رسالة جاتلك بتقول حسابك هيتقفل وعايزاك تدخل على لينك. تعمل إيه؟",["تدوس على اللينك بسرعة","تبعتها لصحابك","تفتح التطبيق الرسمي بنفسك وتشوف","تدخل الباسورد"],2,"افتح الموقع أو التطبيق الرسمي بنفسك، متدوسش على لينك الرسالة."],
+["المصادقة الثنائية (2FA) بتحمي حسابك لأنها:",["بتخلي النت أسرع","بتطلب خطوة تانية غير الباسورد","بتمسح الفيروسات","بتغير الباسورد كل يوم"],1,"حتى لو الباسورد اتسرق، المخترق محتاج الخطوة التانية."],
+["إيه معنى HTTPS في أول الموقع؟",["الموقع مضمون 100%","الاتصال مشفر","الموقع حكومي","الموقع سريع"],1,"التشفير بيحمي البيانات في الطريق، بس مش معناه إن الموقع نفسه أمين."],
+["الواي فاي العام (في كافيه) أفضل تستخدمه في:",["دخول البنك","تصفح عادي بدون بيانات حساسة","تحويل فلوس","إدخال بيانات الكارت"],1,"الشبكات العامة مش مضمونة. البيانات الحساسة تتعمل على نت الموبايل."],
+["الـ RAM وظيفتها:",["تخزين الملفات للأبد","ذاكرة مؤقتة سريعة للبرامج الشغالة","الاتصال بالنت","شحن الجهاز"],1,"الملفات الدائمة بتتخزن على SSD أو الهارد."],
+["إيه الفرق بين SSD والهارد العادي؟",["SSD أسرع بكتير","الهارد أسرع","مفيش فرق","SSD للصوت بس"],0,"SSD مفيهوش أجزاء متحركة فبيشتغل أسرع ويتحمل أكتر."],
+["أمر ping بيستخدم في:",["مسح ملفات","اختبار الاتصال بجهاز أو موقع","تغيير الباسورد","تثبيت برنامج"],1,"بيقيس هل الجهاز الآخر بيرد وبيقيس وقت الرد."],
+["أفضل وقت تعمل فيه نسخة احتياطية (Backup) للصور؟",["بعد ما الموبايل يضيع","بشكل منتظم قبل المشاكل","مفيش داعي","مرة كل 5 سنين"],1,"النسخة الاحتياطية بتتعمل قبل المشكلة، مش بعدها."],
+["الـ Phishing معناه:",["فيروس بيمسح الجهاز","محاولة خداع عشان تسرق بياناتك","نوع راوتر","برنامج مجاني"],1,"الخداع بيتم عادة برسالة أو موقع مزيف شكله رسمي."]];
+var QE=[["Which makes the strongest password?", ["Your name + birth year", "A long random phrase", "123456", "Your mother's name"], 1, "Length beats complexity. A long random phrase is very hard to guess."], ["A message says your account will be locked and asks you to follow a link. What do you do?", ["Tap the link quickly", "Forward it to friends", "Open the official app or site yourself and check", "Enter your password"], 2, "Go to the official site or app yourself. Never use the link in the message."], ["Two-factor authentication (2FA) protects your account because it:", ["Makes the internet faster", "Asks for a second step besides the password", "Removes viruses", "Changes your password daily"], 1, "Even if your password is stolen, the attacker still needs the second step."], ["What does HTTPS at the start of a website address mean?", ["The site is 100% safe", "The connection is encrypted", "It is a government site", "The site is fast"], 1, "Encryption protects data in transit. It does not prove the site itself is honest."], ["Public Wi-Fi at a cafe is best used for:", ["Banking", "Casual browsing with no sensitive data", "Money transfers", "Entering card details"], 1, "Public networks are not trustworthy. Do sensitive things on mobile data."], ["RAM is used for:", ["Storing files forever", "Fast temporary memory for running programs", "Connecting to the internet", "Charging the device"], 1, "Permanent files live on an SSD or hard drive."], ["What is the difference between an SSD and a traditional hard drive?", ["An SSD is much faster", "The hard drive is faster", "No difference", "SSDs are for audio only"], 0, "An SSD has no moving parts, so it is faster and more durable."], ["The ping command is used to:", ["Delete files", "Test the connection to a device or site", "Change a password", "Install software"], 1, "It checks whether the other side replies and how long it takes."], ["When is the best time to back up your photos?", ["After the phone is lost", "Regularly, before problems happen", "No need", "Once every 5 years"], 1, "Backups are made before the problem, not after."], ["Phishing means:", ["A virus that wipes your device", "An attempt to trick you into giving up your data", "A type of router", "Free software"], 1, "The trick usually comes as a message or fake site that looks official."]];if(L!='ar')Q=QE;
+var i=0,s=0,app=document.getElementById('app'),best=+(localStorage.getItem('iq_best')||0);
+function start(){i=0;s=0;app.innerHTML='<div class="c"><h1>'+T('تحدي IT','IT Challenge')+'</h1><p>'+T('10 أسئلة في الأمان والتقنية. أفضل نتيجة: ','10 questions on security and tech. Best score: ')+best+'/10</p><button class="main" onclick="show()">'+T('ابدأ','Start')+'</button></div>'}
+function show(){var q=Q[i];app.innerHTML='<div class="top"><span>'+T('سؤال ','Question ')+(i+1)+'/10</span><span>'+T('نقاط: ','Score: ')+s+'</span></div><div class="bar"><i style="width:'+(i*10)+'%"></i></div><div id="q">'+q[0]+'</div>'+q[1].map(function(o,k){return '<button class="opt" data-k="'+k+'">'+o+'</button>'}).join('')+'<div id="why"></div>';
+ var done=false;[].forEach.call(app.querySelectorAll('.opt'),function(b){b.onclick=function(){if(done)return;done=true;var k=+b.dataset.k,all=app.querySelectorAll('.opt');all[q[2]].classList.add('ok');if(k===q[2])s++;else b.classList.add('no');document.getElementById('why').textContent=q[3];var n=document.createElement('button');n.className='main';n.textContent=i<9?T('التالي','Next'):T('النتيجة','Result');n.onclick=function(){i++;i<10?show():end()};app.appendChild(n)}})}
+function end(){if(s>best){best=s;localStorage.setItem('iq_best',best)}var m=s>=9?T('خبير!','Expert!'):s>=6?T('كويس جدا','Very good'):T('حاول تاني وهتتحسن','Try again and you will improve');app.innerHTML='<div class="c"><h1>'+s+' / 10</h1><p>'+m+'</p><button class="main" onclick="start()">'+T('العب تاني','Play again')+'</button></div>'}
+start();
+</script></body></html>

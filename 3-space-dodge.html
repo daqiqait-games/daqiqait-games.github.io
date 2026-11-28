@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title></title><script>var L=localStorage.getItem('lang')||((navigator.language||'').slice(0,2)=='ar'?'ar':'en');function T(a,e){return L=='ar'?a:e}
+document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
+function tg(){localStorage.setItem('lang',L=='ar'?'en':'ar');location.reload()}
+addEventListener('DOMContentLoaded',function(){var b=document.createElement('button');b.id='lg';b.textContent=L=='ar'?'EN':'عربي';b.onclick=tg;b.style.cssText='position:fixed;top:8px;left:8px;z-index:99;background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:6px 12px;font-size:14px;touch-action:auto';document.body.appendChild(b)});
+document.title=T('مطاردة الكويكبات','Asteroid Dash')</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:none}
+html,body{margin:0;height:100%;background:#050814;color:#fff;font-family:system-ui,Tahoma,Arial,sans-serif;overflow:hidden}
+canvas{display:block;margin:0 auto;background:radial-gradient(ellipse at 50% 0,#14204a,#050814)}
+#ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,8,20,.82);text-align:center;gap:10px}
+#ui h1{margin:0;font-size:30px}#ui p{margin:0;opacity:.8}
+button{background:#ff7a3b;border:0;color:#fff;border-radius:14px;padding:12px 30px;font-size:19px}
+</style><script>addEventListener('DOMContentLoaded',function(){var m={"h": ["مطاردة الكويكبات", "Asteroid Dash"], "p1": ["حرّك صباعك يمين وشمال عشان تتفادى الكويكبات", "Drag left and right to dodge the asteroids"], "p2": ["وامسك النجوم الصفراء", "and grab the yellow stars"], "go": ["ابدأ", "Start"]};for(var k in m){var e=document.getElementById(k);if(e)e.textContent=T(m[k][0],m[k][1])}});</script></head><body>
+<canvas id="c"></canvas>
+<div id="ui"><h1 id="h"></h1><p id="p1"></p><p id="p2"></p><p id="sc"></p><button id="go"></button></div>
+<script>
+var cv=document.getElementById('c'),x=cv.getContext('2d'),W,H;
+function rs(){H=innerHeight;W=Math.min(innerWidth,480);cv.width=W;cv.height=H}rs();onresize=rs;
+var ship,rocks,stars,score,t,alive=false,spd,best=+(localStorage.getItem('sd_best')||0),keys={};
+function reset(){ship={x:W/2,y:H-90,r:16};rocks=[];stars=[];score=0;t=0;spd=2.6;alive=true}
+function mv(e){var r=cv.getBoundingClientRect();var px=(e.touches?e.touches[0].clientX:e.clientX)-r.left;ship.x=Math.max(16,Math.min(W-16,px))}
+cv.addEventListener('pointermove',function(e){if(alive)mv(e)});cv.addEventListener('pointerdown',function(e){if(alive)mv(e)});
+onkeydown=function(e){keys[e.key]=1};onkeyup=function(e){keys[e.key]=0};
+function end(){alive=false;if(score>best){best=score;localStorage.setItem('sd_best',best)}document.getElementById('sc').textContent=T('نتيجتك: ','Score: ')+score+T('  |  الأفضل: ','  |  Best: ')+best;document.getElementById('go').textContent=T('العب تاني','Play again');document.getElementById('ui').style.display='flex'}
+function loop(){if(!alive)return;t++;
+ if(keys.ArrowLeft)ship.x=Math.max(16,ship.x-6);if(keys.ArrowRight)ship.x=Math.min(W-16,ship.x+6);
+ spd=2.6+t/900;
+ if(t%Math.max(14,40-Math.floor(t/120))==0)rocks.push({x:Math.random()*(W-40)+20,y:-30,r:12+Math.random()*18,v:spd+Math.random()*1.6,a:Math.random()*6});
+ if(t%110==0)stars.push({x:Math.random()*(W-40)+20,y:-20,v:spd});
+ x.clearRect(0,0,W,H);
+ for(var i=0;i<40;i++){x.fillStyle='rgba(255,255,255,.5)';x.fillRect((i*97)%W,((i*53+t*(1+i%3))%H),1.5,1.5)}
+ rocks.forEach(function(r){r.y+=r.v;r.a+=.03;x.save();x.translate(r.x,r.y);x.rotate(r.a);x.fillStyle='#8a8fa8';x.beginPath();for(var k=0;k<8;k++){var rr=r.r*(k%2?.8:1.05);x.lineTo(Math.cos(k*.785)*rr,Math.sin(k*.785)*rr)}x.closePath();x.fill();x.restore();
+  if(Math.hypot(r.x-ship.x,r.y-ship.y)<r.r*.85+ship.r*.7)end()});
+ stars.forEach(function(s){s.y+=s.v;x.fillStyle='#ffd54a';x.beginPath();x.arc(s.x,s.y,9,0,7);x.fill();
+  if(Math.hypot(s.x-ship.x,s.y-ship.y)<24){s.d=1;score+=10}});
+ stars=stars.filter(function(s){return !s.d&&s.y<H+20});rocks=rocks.filter(function(r){return r.y<H+50});
+ x.fillStyle='#3bd0ff';x.beginPath();x.moveTo(ship.x,ship.y-20);x.lineTo(ship.x+16,ship.y+16);x.lineTo(ship.x,ship.y+8);x.lineTo(ship.x-16,ship.y+16);x.closePath();x.fill();
+ if(t%6==0)score+=1;
+ x.fillStyle='#fff';x.font='bold 20px system-ui';x.textAlign='left';x.fillText(score,12,28);
+ requestAnimationFrame(loop)}
+document.getElementById('go').onclick=function(){document.getElementById('ui').style.display='none';reset();loop()};
+</script></body></html>
