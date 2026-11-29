@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="description" content="Ten practical IT and security questions with instant feedback and a score. Free, no signup.">
+<link rel="canonical" href="https://daqiqait-games.github.io/it-quiz.html">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title></title><script>var L=localStorage.getItem('lang')||((navigator.language||'').slice(0,2)=='ar'?'ar':'en');function T(a,e){return L=='ar'?a:e}
+<title>IT Challenge - 10 Security Questions | Daqiqa IT Games</title><script>var L=localStorage.getItem('lang')||((navigator.language||'').slice(0,2)=='ar'?'ar':'en');function T(a,e){return L=='ar'?a:e}
 document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
 function tg(){localStorage.setItem('lang',L=='ar'?'en':'ar');location.reload()}
 addEventListener('DOMContentLoaded',function(){var b=document.createElement('button');b.id='lg';b.textContent=L=='ar'?'EN':'عربي';b.onclick=tg;b.style.cssText='position:fixed;top:8px;left:8px;z-index:99;background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:6px 12px;font-size:14px;touch-action:auto';document.body.appendChild(b)});
@@ -39,4 +41,5 @@ function show(){var q=Q[i];app.innerHTML='<div class="top"><span>'+T('سؤال '
  var done=false;[].forEach.call(app.querySelectorAll('.opt'),function(b){b.onclick=function(){if(done)return;done=true;var k=+b.dataset.k,all=app.querySelectorAll('.opt');all[q[2]].classList.add('ok');if(k===q[2])s++;else b.classList.add('no');document.getElementById('why').textContent=q[3];var n=document.createElement('button');n.className='main';n.textContent=i<9?T('التالي','Next'):T('النتيجة','Result');n.onclick=function(){i++;i<10?show():end()};app.appendChild(n)}})}
 function end(){if(s>best){best=s;localStorage.setItem('iq_best',best)}var m=s>=9?T('خبير!','Expert!'):s>=6?T('كويس جدا','Very good'):T('حاول تاني وهتتحسن','Try again and you will improve');app.innerHTML='<div class="c"><h1>'+s+' / 10</h1><p>'+m+'</p><button class="main" onclick="start()">'+T('العب تاني','Play again')+'</button></div>'}
 start();
-</script></body></html>
+</script><div style="text-align:center;margin-top:16px;font-size:13px;opacity:.7"><a href="index.html" style="color:#8ab4ff;text-decoration:none">&larr; Daqiqa IT Games</a></div>
+</body></html>

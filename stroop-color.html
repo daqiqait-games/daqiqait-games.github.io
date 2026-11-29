@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-title-ar="تحدي الألوان | ألعاب دقيقة IT"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Colour Trap - Tap the Ink, Not the Word | Daqiqa IT Games</title>
+<meta name="description" content="A 45-second focus game: the word says one colour, the ink shows another. Tap the ink colour and build your score. Free, no download.">
+<link rel="canonical" href="https://daqiqait-games.github.io/stroop-color.html">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{min-height:100vh;background:radial-gradient(1100px 560px at 50% -10%,#1a2450,#0b1020 62%);color:#eaf2ff;font-family:system-ui,Tahoma,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;padding:18px 14px 26px;text-align:center;user-select:none;-webkit-user-select:none}
+h1{font-size:clamp(22px,6vw,30px);margin:6px 0 4px;letter-spacing:.4px}
+.sub{opacity:.74;font-size:15px;margin:0 0 14px;max-width:520px;line-height:1.5}
+.bar{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:16px;margin:8px 0}
+.bar b{color:#ffd54a}
+.btn{background:#7c5cff;color:#fff;border:0;border-radius:14px;padding:13px 26px;font-size:17px;font-weight:600;cursor:pointer;margin:8px 6px;min-height:48px;font-family:inherit}
+.btn.alt{background:#243055;border:1px solid #3b4b7a}
+.btn:active{transform:scale(.97)}
+#langbtn{position:fixed;top:8px;inset-inline-start:8px;z-index:99;background:#ffffff1a;color:#fff;border:1px solid #ffffff44;border-radius:10px;padding:6px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+footer{margin-top:auto;padding-top:20px;font-size:13px;opacity:.65}
+footer a{color:#8ab4ff;text-decoration:none}
+.card{display:block;width:100%;max-width:520px;margin:10px auto;padding:16px 18px;border-radius:16px;background:#161f3d;border:1px solid #243055;color:#fff;text-decoration:none;text-align:start}
+.card:hover{background:#1c2749}
+.card h2{margin:0 0 4px;font-size:18px}
+.card p{margin:0;opacity:.72;font-size:14px;line-height:1.4}
+.tag{display:inline-block;font-size:11px;background:#2a3763;color:#bcd0ff;border-radius:999px;padding:2px 8px;margin-inline-start:8px;vertical-align:middle;font-weight:600}
+.wrap{width:100%;max-width:520px}
+.q{font-size:clamp(30px,9vw,44px);font-weight:700;letter-spacing:2px;margin:14px 0;min-height:56px;font-variant-numeric:tabular-nums}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:440px}
+.opts button{background:#1d2850;color:#eaf2ff;border:1px solid #33416e;border-radius:14px;padding:16px 8px;font-size:20px;font-weight:700;cursor:pointer;min-height:60px;font-family:inherit;font-variant-numeric:tabular-nums}
+.opts button:active{transform:scale(.97)}
+.ok{background:#14532d!important;border-color:#22c55e!important}
+.no{background:#5b1220!important;border-color:#ef4444!important}
+input[type=text]{background:#121a33;color:#eaf2ff;border:1px solid #33416e;border-radius:12px;padding:13px 14px;font-size:18px;width:100%;max-width:340px;text-align:center;font-family:inherit;outline:none}
+input[type=text]:focus{border-color:#7c5cff}
+
+</style><script>
+(function(){
+var L=localStorage.getItem('lang')||((navigator.language||'').slice(0,2)==='ar'?'ar':'en');
+window.L=L;
+window.T=function(a,e){return L==='ar'?a:e};
+document.documentElement.lang=L;
+document.documentElement.dir=(L==='ar')?'rtl':'ltr';
+window.tg=function(){localStorage.setItem('lang',L==='ar'?'en':'ar');location.reload()};
+window.seedFrom=function(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+window.mulberry32=function(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}};
+function pad(n){return n<10?'0'+n:''+n}
+window.todayKey=function(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+window.yesterdayKey=function(){return todayKey(new Date(Date.now()-86400000))};
+window.dailyRng=function(g){return mulberry32(seedFrom('daqiqa-'+g+'-'+todayKey()))};
+window.getBest=function(k){return +(localStorage.getItem('dq_best_'+k)||0)};
+window.setBest=function(k,v){if(v>getBest(k)){localStorage.setItem('dq_best_'+k,v);return true}return false};
+window.dailyPlayed=function(g){return localStorage.getItem('dq_daily_'+g)===todayKey()};
+window.dailyStreak=function(g){return +(localStorage.getItem('dq_streak_'+g)||0)};
+window.finishDaily=function(g){if(dailyPlayed(g))return dailyStreak(g);var s=(localStorage.getItem('dq_last_'+g)===yesterdayKey())?dailyStreak(g)+1:1;localStorage.setItem('dq_streak_'+g,s);localStorage.setItem('dq_last_'+g,todayKey());localStorage.setItem('dq_daily_'+g,todayKey());return s};
+window.beep=function(freq,dur,type){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;window._ac=window._ac||new C();var ac=window._ac;var o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=freq;g.gain.value=0.07;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+(dur||0.12));o.stop(ac.currentTime+(dur||0.12)+0.02)}catch(e){}};
+function applyI18n(){var els=document.querySelectorAll('[data-en]');for(var i=0;i<els.length;i++){var e=els[i];var v=e.getAttribute(L==='ar'?'data-ar':'data-en');if(v!==null)e.textContent=v}}
+window.applyI18n=applyI18n;
+document.addEventListener('DOMContentLoaded',function(){
+  var b=document.createElement('button');b.id='langbtn';b.textContent=L==='ar'?'EN':'عربي';b.onclick=tg;document.body.appendChild(b);
+  applyI18n();
+  var ta=document.documentElement.getAttribute('data-title-ar');
+  if(L==='ar'&&ta)document.title=ta;
+});
+})();
+
+</script>
+</head><body>
+<h1 data-en="Colour Trap" data-ar="تحدي الألوان">Colour Trap</h1>
+<p class="sub" data-en="Tap the colour of the ink, not the word. 45 seconds." data-ar="اضغط على لون الحبر مش على الكلمة المكتوبة. ٤٥ ثانية.">Tap the colour of the ink, not the word. 45 seconds.</p>
+<div class="bar"><span><span data-en="Time" data-ar="الوقت">Time</span>: <b id="time">45</b></span><span><span data-en="Score" data-ar="النقاط">Score</span>: <b id="score">0</b></span><span><span data-en="Best" data-ar="الأفضل">Best</span>: <b id="best">0</b></span></div>
+<div id="word" style="font-size:clamp(34px,11vw,54px);font-weight:800;margin:18px 0;min-height:64px;letter-spacing:2px">-</div>
+<div class="opts" id="opts" style="grid-template-columns:1fr 1fr"></div>
+<p class="sub" id="msg"></p>
+<div><button class="btn" id="start" data-en="Start 45s run" data-ar="ابدأ ٤٥ ثانية">Start 45s run</button><button class="btn alt" id="daily" data-en="Daily challenge" data-ar="تحدي اليوم">Daily challenge</button></div>
+<footer><a href="index.html" data-en="&larr; All games" data-ar="&rarr; كل الألعاب">&larr; All games</a></footer>
+<script>
+(function(){
+var C=[{k:'red',c:'#ef4444',en:'Red',ar:'أحمر'},{k:'green',c:'#22c55e',en:'Green',ar:'أخضر'},{k:'blue',c:'#3b82f6',en:'Blue',ar:'أزرق'},{k:'yellow',c:'#eab308',en:'Yellow',ar:'أصفر'}];
+var wordEl=document.getElementById('word'),optsEl=document.getElementById('opts'),timeEl=document.getElementById('time'),scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),msg=document.getElementById('msg');
+var score=0,left=45,tick=null,running=false,mode='free',rnd=Math.random,ink=null,lock=false;
+bestEl.textContent=getBest('stroop');
+optsEl.innerHTML='';
+C.forEach(function(col){
+  var b=document.createElement('button');b.textContent=T(col.ar,col.en);b.style.borderColor=col.c;b.style.borderWidth='3px';b.style.borderStyle='solid';
+  b.onclick=function(){pick(col)};
+  optsEl.appendChild(b);
+});
+function nextQ(){
+  lock=false;
+  var w=C[Math.floor(rnd()*C.length)],i=C[Math.floor(rnd()*C.length)];
+  ink=i;
+  wordEl.textContent=T(w.ar,w.en);wordEl.style.color=i.c;
+}
+function pick(col){
+  if(!running||lock)return;lock=true;
+  if(col.k===ink.k){score++;scoreEl.textContent=score;beep(820,0.06);setTimeout(nextQ,140)}
+  else{score=Math.max(0,score-1);scoreEl.textContent=score;beep(180,0.15,'square');setTimeout(nextQ,220)}
+}
+function startRun(m){
+  mode=m;rnd=(m==='daily')?dailyRng('stroop'):Math.random;
+  score=0;left=45;scoreEl.textContent=0;timeEl.textContent=45;msg.textContent='';running=true;
+  document.getElementById('start').style.display='none';
+  nextQ();clearInterval(tick);
+  tick=setInterval(function(){left--;timeEl.textContent=left;if(left<=0)endRun()},1000);
+}
+function endRun(){
+  running=false;clearInterval(tick);wordEl.textContent=T('خلص الوقت','Time is up');wordEl.style.color='#eaf2ff';
+  var rec=setBest('stroop',score);bestEl.textContent=getBest('stroop');
+  if(mode==='daily'){var s=finishDaily('stroop');msg.textContent=T('تحدي اليوم: '+score+' نقطة'+(rec?' (أفضل نتيجة)':'')+'. سلسلة الأيام: '+s+'.','Today\'s challenge: '+score+' points'+(rec?' (new best)':'')+'. Streak: '+s+'.')}
+  else{msg.textContent=T('نتيجتك: '+score+' نقطة'+(rec?' — أفضل نتيجة جديدة!':''),'Score: '+score+(rec?' - new best!':''))}
+  document.getElementById('start').style.display='';
+}
+document.getElementById('start').onclick=function(){startRun('free')};
+document.getElementById('daily').onclick=function(){
+  if(dailyPlayed('stroop')){msg.textContent=T('خلصت تحدي النهاردة. سلسلة الأيام: '+dailyStreak('stroop')+'.','You already played today. Streak: '+dailyStreak('stroop')+'.');return}
+  startRun('daily');
+};
+})();
+</script></body></html>

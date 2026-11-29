@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="description" content="A free memory game: watch the pads light up, repeat the pattern, one step longer each round. Score, best score and a daily challenge.">
+<link rel="canonical" href="https://daqiqait-games.github.io/neon-memory.html">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title></title><script>var L=localStorage.getItem('lang')||((navigator.language||'').slice(0,2)=='ar'?'ar':'en');function T(a,e){return L=='ar'?a:e}
+<title>Neon Memory - Repeat the Pattern | Daqiqa IT Games</title><script>var L=localStorage.getItem('lang')||((navigator.language||'').slice(0,2)=='ar'?'ar':'en');function T(a,e){return L=='ar'?a:e}
 document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
 function tg(){localStorage.setItem('lang',L=='ar'?'en':'ar');location.reload()}
 addEventListener('DOMContentLoaded',function(){var b=document.createElement('button');b.id='lg';b.textContent=L=='ar'?'EN':'عربي';b.onclick=tg;b.style.cssText='position:fixed;top:8px;left:8px;z-index:99;background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:6px 12px;font-size:14px;touch-action:auto';document.body.appendChild(b)});
@@ -39,4 +41,5 @@ pads.forEach(function(p,i){p.addEventListener('pointerdown',function(e){e.preven
  if(seq[pos]!==i){busy=true;var sc=seq.length-1;if(sc>best){best=sc;localStorage.setItem('nm_best',best);document.getElementById('best').textContent=best}say(T('غلط! نتيجتك ','Wrong! Your score: ')+sc);document.getElementById('go').style.display='';document.getElementById('go').textContent=T('العب تاني','Play again');return}
  pos++;if(pos===seq.length){busy=true;say(T('تمام!','Nice!'));next()}})});
 document.getElementById('go').onclick=function(){this.style.display='none';seq=[];document.getElementById('lvl').textContent=0;next()};
-</script></body></html>
+</script><div style="text-align:center;margin-top:16px;font-size:13px;opacity:.7"><a href="index.html" style="color:#8ab4ff;text-decoration:none">&larr; Daqiqa IT Games</a></div>
+</body></html>

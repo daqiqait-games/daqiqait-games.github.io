@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-title-ar="عن ألعاب دقيقة IT"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Daqiqa IT Games</title>
+<meta name="description" content="Who makes Daqiqa IT Games, how the games work, what we store (nothing personal), and how to get in touch.">
+<link rel="canonical" href="https://daqiqait-games.github.io/about.html">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{min-height:100vh;background:radial-gradient(1100px 560px at 50% -10%,#1a2450,#0b1020 62%);color:#eaf2ff;font-family:system-ui,Tahoma,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;padding:18px 14px 26px;text-align:center;user-select:none;-webkit-user-select:none}
+h1{font-size:clamp(22px,6vw,30px);margin:6px 0 4px;letter-spacing:.4px}
+.sub{opacity:.74;font-size:15px;margin:0 0 14px;max-width:520px;line-height:1.5}
+.bar{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:16px;margin:8px 0}
+.bar b{color:#ffd54a}
+.btn{background:#7c5cff;color:#fff;border:0;border-radius:14px;padding:13px 26px;font-size:17px;font-weight:600;cursor:pointer;margin:8px 6px;min-height:48px;font-family:inherit}
+.btn.alt{background:#243055;border:1px solid #3b4b7a}
+.btn:active{transform:scale(.97)}
+#langbtn{position:fixed;top:8px;inset-inline-start:8px;z-index:99;background:#ffffff1a;color:#fff;border:1px solid #ffffff44;border-radius:10px;padding:6px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+footer{margin-top:auto;padding-top:20px;font-size:13px;opacity:.65}
+footer a{color:#8ab4ff;text-decoration:none}
+.card{display:block;width:100%;max-width:520px;margin:10px auto;padding:16px 18px;border-radius:16px;background:#161f3d;border:1px solid #243055;color:#fff;text-decoration:none;text-align:start}
+.card:hover{background:#1c2749}
+.card h2{margin:0 0 4px;font-size:18px}
+.card p{margin:0;opacity:.72;font-size:14px;line-height:1.4}
+.tag{display:inline-block;font-size:11px;background:#2a3763;color:#bcd0ff;border-radius:999px;padding:2px 8px;margin-inline-start:8px;vertical-align:middle;font-weight:600}
+.wrap{width:100%;max-width:520px}
+.q{font-size:clamp(30px,9vw,44px);font-weight:700;letter-spacing:2px;margin:14px 0;min-height:56px;font-variant-numeric:tabular-nums}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:440px}
+.opts button{background:#1d2850;color:#eaf2ff;border:1px solid #33416e;border-radius:14px;padding:16px 8px;font-size:20px;font-weight:700;cursor:pointer;min-height:60px;font-family:inherit;font-variant-numeric:tabular-nums}
+.opts button:active{transform:scale(.97)}
+.ok{background:#14532d!important;border-color:#22c55e!important}
+.no{background:#5b1220!important;border-color:#ef4444!important}
+input[type=text]{background:#121a33;color:#eaf2ff;border:1px solid #33416e;border-radius:12px;padding:13px 14px;font-size:18px;width:100%;max-width:340px;text-align:center;font-family:inherit;outline:none}
+input[type=text]:focus{border-color:#7c5cff}
+
+</style><script>
+(function(){
+var L=localStorage.getItem('lang')||((navigator.language||'').slice(0,2)==='ar'?'ar':'en');
+window.L=L;
+window.T=function(a,e){return L==='ar'?a:e};
+document.documentElement.lang=L;
+document.documentElement.dir=(L==='ar')?'rtl':'ltr';
+window.tg=function(){localStorage.setItem('lang',L==='ar'?'en':'ar');location.reload()};
+window.seedFrom=function(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+window.mulberry32=function(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}};
+function pad(n){return n<10?'0'+n:''+n}
+window.todayKey=function(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+window.yesterdayKey=function(){return todayKey(new Date(Date.now()-86400000))};
+window.dailyRng=function(g){return mulberry32(seedFrom('daqiqa-'+g+'-'+todayKey()))};
+window.getBest=function(k){return +(localStorage.getItem('dq_best_'+k)||0)};
+window.setBest=function(k,v){if(v>getBest(k)){localStorage.setItem('dq_best_'+k,v);return true}return false};
+window.dailyPlayed=function(g){return localStorage.getItem('dq_daily_'+g)===todayKey()};
+window.dailyStreak=function(g){return +(localStorage.getItem('dq_streak_'+g)||0)};
+window.finishDaily=function(g){if(dailyPlayed(g))return dailyStreak(g);var s=(localStorage.getItem('dq_last_'+g)===yesterdayKey())?dailyStreak(g)+1:1;localStorage.setItem('dq_streak_'+g,s);localStorage.setItem('dq_last_'+g,todayKey());localStorage.setItem('dq_daily_'+g,todayKey());return s};
+window.beep=function(freq,dur,type){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;window._ac=window._ac||new C();var ac=window._ac;var o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=freq;g.gain.value=0.07;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+(dur||0.12));o.stop(ac.currentTime+(dur||0.12)+0.02)}catch(e){}};
+function applyI18n(){var els=document.querySelectorAll('[data-en]');for(var i=0;i<els.length;i++){var e=els[i];var v=e.getAttribute(L==='ar'?'data-ar':'data-en');if(v!==null)e.textContent=v}}
+window.applyI18n=applyI18n;
+document.addEventListener('DOMContentLoaded',function(){
+  var b=document.createElement('button');b.id='langbtn';b.textContent=L==='ar'?'EN':'عربي';b.onclick=tg;document.body.appendChild(b);
+  applyI18n();
+  var ta=document.documentElement.getAttribute('data-title-ar');
+  if(L==='ar'&&ta)document.title=ta;
+});
+})();
+
+</script>
+</head><body>
+<h1 data-en="About" data-ar="عن الموقع">About</h1>
+<div class="wrap" style="text-align:start;line-height:1.6">
+<p data-en="Daqiqa IT Games is a small set of free browser games made by Daqiqa IT, an IT support and training project. They are built for people who work with computers: quick breaks between tickets, a warm-up before an exam, or something to do while a backup runs." data-ar="ألعاب دقيقة IT مجموعة صغيرة من الألعاب المجانية في المتصفح، من إعداد دقيقة IT، مشروع في الدعم الفني والتدريب. معمولة للناس اللي شغلها على الكمبيوتر: فاصل قصير بين التذاكر، أو تسخين قبل امتحان، أو حاجة تعملها والنسخة الاحتياطية بتشتغل.">Daqiqa IT Games is a small set of free browser games made by Daqiqa IT, an IT support and training project. They are built for people who work with computers: quick breaks between tickets, a warm-up before an exam, or something to do while a backup runs.</p>
+<p data-en="Every game runs in your browser. There is no account, no download and no server storing your play. Your best score and your daily streak are kept in your own browser's local storage and never leave your device. Clearing your browser data clears them." data-ar="كل لعبة بتشتغل في المتصفح. مفيش حساب، مفيش تحميل، ومفيش سيرفر بيخزّن لعبك. أفضل نتيجة وسلسلة الأيام محفوظين في متصفحك نفسه ومش بيخرجوا من جهازك. لو مسحت بيانات المتصفح بيتمسحوا.">Every game runs in your browser. There is no account, no download and no server storing your play. Your best score and your daily streak are kept in your own browser's local storage and never leave your device. Clearing your browser data clears them.</p>
+<p data-en="The daily challenge uses the date to pick the same questions for everyone that day, so two people playing on the same day get the same set. Nothing about you is used." data-ar="التحدي اليومي بيستخدم التاريخ عشان يختار نفس الأسئلة لكل الناس في نفس اليوم، يعني أي حد بيلعب نفس اليوم بياخد نفس المجموعة. مفيش أي بيانات عنك بتُستخدم.">The daily challenge uses the date to pick the same questions for everyone that day, so two people playing on the same day get the same set. Nothing about you is used.</p>
+<p data-en="All the games are original code written for this site. If something does not work on your phone or you have an idea for a game, write to daqiqait@outlook.com." data-ar="كل الألعاب كود أصلي مكتوب للموقع ده. لو حاجة مش شغالة على موبايلك أو عندك فكرة لعبة، اكتب على daqiqait@outlook.com.">All the games are original code written for this site. If something does not work on your phone or you have an idea for a game, write to daqiqait@outlook.com.</p>
+</div>
+<footer><a href="index.html" data-en="&larr; All games" data-ar="&rarr; كل الألعاب">&larr; All games</a></footer>
+</body></html>
