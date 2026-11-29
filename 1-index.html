@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-title-ar="ألعاب دقيقة IT - ألعاب مجانية في المتصفح"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daqiqa IT Games - Free Browser Games for Tech People</title>
+<meta name="description" content="Ten free browser games for IT people: reaction test, binary blitz, word scramble, typing sprint, colour trap, bug hunt, snake, memory and an IT quiz. No download, no signup.">
+<meta name="keywords" content="free browser games, IT games, typing test, reaction test, binary game, memory game, snake game, IT quiz">
+<meta name="theme-color" content="#0b1020">
+<link rel="canonical" href="https://daqiqait-games.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daqiqa IT Games - Free Browser Games for Tech People">
+<meta property="og:description" content="Ten quick free games you can play in the browser: reaction, typing, memory, binary, colour, snake and an IT quiz.">
+<meta property="og:url" content="https://daqiqait-games.github.io/">
+<meta name="twitter:card" content="summary">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{min-height:100vh;background:radial-gradient(1100px 560px at 50% -10%,#1a2450,#0b1020 62%);color:#eaf2ff;font-family:system-ui,Tahoma,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;padding:18px 14px 26px;text-align:center;user-select:none;-webkit-user-select:none}
+h1{font-size:clamp(22px,6vw,30px);margin:6px 0 4px;letter-spacing:.4px}
+.sub{opacity:.74;font-size:15px;margin:0 0 14px;max-width:520px;line-height:1.5}
+.bar{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:16px;margin:8px 0}
+.bar b{color:#ffd54a}
+.btn{background:#7c5cff;color:#fff;border:0;border-radius:14px;padding:13px 26px;font-size:17px;font-weight:600;cursor:pointer;margin:8px 6px;min-height:48px;font-family:inherit}
+.btn.alt{background:#243055;border:1px solid #3b4b7a}
+.btn:active{transform:scale(.97)}
+#langbtn{position:fixed;top:8px;inset-inline-start:8px;z-index:99;background:#ffffff1a;color:#fff;border:1px solid #ffffff44;border-radius:10px;padding:6px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+footer{margin-top:auto;padding-top:20px;font-size:13px;opacity:.65}
+footer a{color:#8ab4ff;text-decoration:none}
+.card{display:block;width:100%;max-width:520px;margin:10px auto;padding:16px 18px;border-radius:16px;background:#161f3d;border:1px solid #243055;color:#fff;text-decoration:none;text-align:start}
+.card:hover{background:#1c2749}
+.card h2{margin:0 0 4px;font-size:18px}
+.card p{margin:0;opacity:.72;font-size:14px;line-height:1.4}
+.tag{display:inline-block;font-size:11px;background:#2a3763;color:#bcd0ff;border-radius:999px;padding:2px 8px;margin-inline-start:8px;vertical-align:middle;font-weight:600}
+.wrap{width:100%;max-width:520px}
+.q{font-size:clamp(30px,9vw,44px);font-weight:700;letter-spacing:2px;margin:14px 0;min-height:56px;font-variant-numeric:tabular-nums}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:440px}
+.opts button{background:#1d2850;color:#eaf2ff;border:1px solid #33416e;border-radius:14px;padding:16px 8px;font-size:20px;font-weight:700;cursor:pointer;min-height:60px;font-family:inherit;font-variant-numeric:tabular-nums}
+.opts button:active{transform:scale(.97)}
+.ok{background:#14532d!important;border-color:#22c55e!important}
+.no{background:#5b1220!important;border-color:#ef4444!important}
+input[type=text]{background:#121a33;color:#eaf2ff;border:1px solid #33416e;border-radius:12px;padding:13px 14px;font-size:18px;width:100%;max-width:340px;text-align:center;font-family:inherit;outline:none}
+input[type=text]:focus{border-color:#7c5cff}
+
+</style><script>
+(function(){
+var L=localStorage.getItem('lang')||((navigator.language||'').slice(0,2)==='ar'?'ar':'en');
+window.L=L;
+window.T=function(a,e){return L==='ar'?a:e};
+document.documentElement.lang=L;
+document.documentElement.dir=(L==='ar')?'rtl':'ltr';
+window.tg=function(){localStorage.setItem('lang',L==='ar'?'en':'ar');location.reload()};
+window.seedFrom=function(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+window.mulberry32=function(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}};
+function pad(n){return n<10?'0'+n:''+n}
+window.todayKey=function(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+window.yesterdayKey=function(){return todayKey(new Date(Date.now()-86400000))};
+window.dailyRng=function(g){return mulberry32(seedFrom('daqiqa-'+g+'-'+todayKey()))};
+window.getBest=function(k){return +(localStorage.getItem('dq_best_'+k)||0)};
+window.setBest=function(k,v){if(v>getBest(k)){localStorage.setItem('dq_best_'+k,v);return true}return false};
+window.dailyPlayed=function(g){return localStorage.getItem('dq_daily_'+g)===todayKey()};
+window.dailyStreak=function(g){return +(localStorage.getItem('dq_streak_'+g)||0)};
+window.finishDaily=function(g){if(dailyPlayed(g))return dailyStreak(g);var s=(localStorage.getItem('dq_last_'+g)===yesterdayKey())?dailyStreak(g)+1:1;localStorage.setItem('dq_streak_'+g,s);localStorage.setItem('dq_last_'+g,todayKey());localStorage.setItem('dq_daily_'+g,todayKey());return s};
+window.beep=function(freq,dur,type){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;window._ac=window._ac||new C();var ac=window._ac;var o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=freq;g.gain.value=0.07;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+(dur||0.12));o.stop(ac.currentTime+(dur||0.12)+0.02)}catch(e){}};
+function applyI18n(){var els=document.querySelectorAll('[data-en]');for(var i=0;i<els.length;i++){var e=els[i];var v=e.getAttribute(L==='ar'?'data-ar':'data-en');if(v!==null)e.textContent=v}}
+window.applyI18n=applyI18n;
+document.addEventListener('DOMContentLoaded',function(){
+  var b=document.createElement('button');b.id='langbtn';b.textContent=L==='ar'?'EN':'عربي';b.onclick=tg;document.body.appendChild(b);
+  applyI18n();
+  var ta=document.documentElement.getAttribute('data-title-ar');
+  if(L==='ar'&&ta)document.title=ta;
+});
+})();
+
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Daqiqa IT Games","url":"https://daqiqait-games.github.io/","description":"Free browser games for IT people.","inLanguage":["en","ar"]}</script>
+</head><body>
+<h1 data-en="Daqiqa IT Games" data-ar="ألعاب دقيقة IT">Daqiqa IT Games</h1>
+<p class="sub" data-en="Ten quick games you play in the browser. No download, no signup, nothing to install. Each one takes a minute, and most have a daily challenge." data-ar="عشر ألعاب سريعة تلعبها من المتصفح. من غير تحميل ومن غير تسجيل. كل لعبة دقيقة تقريبًا، وأغلبها فيها تحدي يومي.">Ten quick games you play in the browser. No download, no signup, nothing to install. Each one takes a minute, and most have a daily challenge.</p>
+<div class="wrap" id="list">
+<a class="card" href="reaction-tap.html"><h2 data-en="Reaction Test" data-ar="اختبار سرعة رد الفعل">Reaction Test<span class="tag" data-en="Daily" data-ar="يومي">Daily</span></h2><p data-en="Wait for green, tap fast. Five rounds and your average in milliseconds." data-ar="استنى الأخضر واضغط بسرعة. خمس جولات ومتوسطك بالمللي ثانية.">Wait for green, tap fast. Five rounds and your average in milliseconds.</p></a>
+<a class="card" href="binary-blitz.html"><h2 data-en="Binary Blitz" data-ar="تحدي الأرقام الثنائية">Binary Blitz<span class="tag" data-en="Daily" data-ar="يومي">Daily</span></h2><p data-en="Convert binary to decimal and back in 60 seconds. Combos pay more." data-ar="حوّل من الثنائي للعشري والعكس في ٦٠ ثانية. السلسلة بتزود النقاط.">Convert binary to decimal and back in 60 seconds. Combos pay more.</p></a>
+<a class="card" href="word-scramble.html"><h2 data-en="Tech Word Scramble" data-ar="ترتيب كلمات التقنية">Tech Word Scramble<span class="tag" data-en="Daily" data-ar="يومي">Daily</span></h2><p data-en="Ten IT and security words, scrambled, with a hint and a clock." data-ar="عشر كلمات في التقنية والأمان بالحروف المبعثرة، مع تلميح ووقت.">Ten IT and security words, scrambled, with a hint and a clock.</p></a>
+<a class="card" href="typing-sprint.html"><h2 data-en="Tech Typing Sprint" data-ar="سرعة الكتابة التقنية">Tech Typing Sprint<span class="tag" data-en="Daily" data-ar="يومي">Daily</span></h2><p data-en="Type IT words for 60 seconds and see your words per minute." data-ar="اكتب كلمات تقنية ٦٠ ثانية وشوف سرعتك في الدقيقة.">Type IT words for 60 seconds and see your words per minute.</p></a>
+<a class="card" href="stroop-color.html"><h2 data-en="Colour Trap" data-ar="تحدي الألوان">Colour Trap<span class="tag" data-en="Daily" data-ar="يومي">Daily</span></h2><p data-en="The word says one colour, the ink is another. Tap the ink, 45 seconds." data-ar="الكلمة بتقول لون والحبر لون تاني. اضغط على لون الحبر في ٤٥ ثانية.">The word says one colour, the ink is another. Tap the ink, 45 seconds.</p></a>
+<a class="card" href="bug-hunt.html"><h2 data-en="Bug Hunt" data-ar="صيد الخطأ">Bug Hunt<span class="tag" data-en="Daily" data-ar="يومي">Daily</span></h2><p data-en="One character in the grid is different. Find it before the clock runs out." data-ar="حرف واحد في الشبكة مختلف. لاقيه قبل ما الوقت يخلص.">One character in the grid is different. Find it before the clock runs out.</p></a>
+<a class="card" href="snake.html"><h2 data-en="Snake" data-ar="الثعبان">Snake<span class="tag" data-en="Daily" data-ar="يومي">Daily</span></h2><p data-en="The classic, rebuilt for phone and desktop. Swipe or use the arrows." data-ar="اللعبة الكلاسيكية، مظبوطة للموبايل والكمبيوتر. اسحب أو استخدم الأسهم.">The classic, rebuilt for phone and desktop. Swipe or use the arrows.</p></a>
+<a class="card" href="neon-memory.html"><h2 data-en="Neon Memory" data-ar="نيون ميموري">Neon Memory</h2><p data-en="Watch the pattern and repeat it. Each round adds one more step." data-ar="شوف الترتيب وكرره. كل جولة بتزود خطوة.">Watch the pattern and repeat it. Each round adds one more step.</p></a>
+<a class="card" href="space-dodge.html"><h2 data-en="Asteroid Dash" data-ar="مطاردة الكويكبات">Asteroid Dash</h2><p data-en="Dodge asteroids, catch the stars, chase your best score." data-ar="اهرب من الكويكبات وامسك النجوم وحاول تكسر رقمك.">Dodge asteroids, catch the stars, chase your best score.</p></a>
+<a class="card" href="it-quiz.html"><h2 data-en="IT Challenge" data-ar="تحدي IT">IT Challenge</h2><p data-en="Ten practical security and IT questions with instant feedback." data-ar="عشر أسئلة عملية في الأمان والتقنية مع تصحيح فوري.">Ten practical security and IT questions with instant feedback.</p></a>
+</div>
+<footer>
+<p data-en="Made by Daqiqa IT. Free to play, no accounts, no tracking of what you type." data-ar="من دقيقة IT. مجانية، من غير حسابات، ومن غير تتبع لما بتكتبه.">Made by Daqiqa IT. Free to play, no accounts, no tracking of what you type.</p>
+<p><a href="about.html" data-en="About these games" data-ar="عن الألعاب">About these games</a></p>
+</footer>
+</body></html>
